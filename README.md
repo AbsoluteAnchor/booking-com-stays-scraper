@@ -1,133 +1,160 @@
-[Booking Com Stays Scraper](https://apify.com/nifty.codes/booking-com-stays-scraper?fpr=data)
+[Booking Com Stays Scraper](https://apify.com/agenscrape/booking-com-stays-scraper?fpr=data)
 
-This actor extracts Stays in Search from Booking.com. It captures property listings from search result pages, map views, and deal sections. The data includes pricing, location details, and property ratings.
+Scrape hotels, apartments, hostels, and all types of accommodations from Booking.com. Extract comprehensive property data including prices, reviews, ratings, locations, photos, and property details.
 
-## Data Fields
+If you face any issues or have suggestions, please report them here: [https://console.apify.com/actors/ZOoOLz3bSUgTz475I/issues](https://console.apify.com/actors/ZOoOLz3bSUgTz475I/issues)
 
-| Field Name | Description | Example |
-| --- | --- | --- |
-| Property Name | The name of the hotel or stay | Grand Plaza Hotel |
-| Property Type | Category of the accommodation | Hotel |
-| Address | Physical street address | 123 Main St |
-| City | City location | London |
-| Country Code | Two-letter country code | GB |
-| All Photos | List of image URLs | ["[https://example.com/1.jpg](https://example.com/1.jpg)"] |
-| Total Score | Numerical rating score | 8.5 |
-| Reviews Count | Number of guest reviews | 1240 |
-| Score Text | Qualitative rating label | Very Good |
-| Secondary Score | Alternative rating metric | 9.0 |
-| Secondary Score Text | Label for secondary score | Location |
-| Star Rating | Official star classification | 4 |
-| Star Rating Caption | Text description of stars | 4-star hotel |
-| Is Closed | If the property is inactive | false |
-| Display Location | Formatted location string | Westminster, London |
-| Main Distance | Distance from center | 0.5 miles from center |
-| Is Centrally Located | Boolean for central status | true |
-| Is Within Best Location Score Area | High location score flag | true |
-| Is Preferred | Preferred partner status | true |
-| Host Trader Label | Professional host label | Professional |
-| Is Sold Out | Availability status | false |
-| Is Newly Opened | Recent opening flag | false |
-| Is Sustainable | Sustainability badge | true |
-| Final Price | Current price shown | 150.00 |
-| Original Price | Price before discounts | 200.00 |
-| Taxes and Fees | Included tax amount | 25.00 |
-| Total Price | Final checkout price | 175.00 |
-| Price Before Discount | Base price | 200.00 |
-| Excluded Charges | Fees not in total | 5.00 |
-| URL | Direct link to property | [https://www.booking.com/hotel/gb/example.html](https://www.booking.com/hotel/gb/example.html) |
+## Features
 
-## Input
+- **Location-based search** - Search any city, region, or country
+- **Real-time pricing** - Get accurate prices for your dates
+- **Reviews & ratings** - Extract review scores, review counts, and rating text
+- **Property details** - Name, address, star rating, coordinates, photos
+- **Room configuration** - Bedrooms, bathrooms, bed types, room size
+- **Policies** - Free cancellation dates and no prepayment indicators
+- **Discounts** - Limited-time deals and discount information
+- **Sustainability** - Eco-friendly property certifications
+- **Fast & reliable** - Optimized for speed with automatic retries
 
-- `urls`: Array of Booking.com search result or map view URLs.
-- `maxItems`: Maximum number of properties to extract per URL. Default is 100.
+## Important: Default Dates for Pricing
+
+Booking.com requires check-in and check-out dates to return pricing information. If you don't provide dates, the actor will automatically use default dates (check-in 7 days from now, 2-night stay) to ensure you always get pricing data. You can override these by providing your own `checkinDate` and `checkoutDate` parameters.
+
+## Input Parameters
+
+| Parameter | Type | Description | Default |
+| --- | --- | --- | --- |
+| `location` | string | Search location (city, region, country) | Required |
+| `maxResults` | integer | Maximum number of results to scrape | 25 |
+| `checkinDate` | string | Check-in date (YYYY-MM-DD format) | 7 days from now |
+| `checkoutDate` | string | Check-out date (YYYY-MM-DD format) | 2 nights after check-in |
+| `adults` | integer | Number of adult guests | 2 |
+| `rooms` | integer | Number of rooms needed | 1 |
+| `currency` | string | Currency for prices (USD, EUR, GBP, etc.) | USD |
+| `language` | string | Language code (en-us, de, fr, es, etc.) | en-us |
 
 ## Example Input
 
 ```
 {
-  "urls": ["https://www.booking.com/searchresults.html?ss=London"],
-  "maxItems": 50
+    "location": "Paris",
+    "maxResults": 50,
+    "checkinDate": "2025-02-15",
+    "checkoutDate": "2025-02-17",
+    "adults": 2,
+    "rooms": 1,
+    "currency": "EUR",
+    "language": "en-us"
 }
 ```
+
+## Output Data
+
+Each property includes:
+
+| Field | Description |
+| --- | --- |
+| `id` | Unique property identifier |
+| `name` | Property name |
+| `url` | Direct link to property page |
+| `description` | Property description |
+| `location` | Display location text |
+| `address` | Street address |
+| `city` | City name |
+| `countryCode` | Country code (US, GB, FR, etc.) |
+| `latitude` | Geographic latitude |
+| `longitude` | Geographic longitude |
+| `distanceFromCenter` | Distance from city center |
+| `publicTransportDistance` | Nearest public transport |
+| `price` | Total price for stay |
+| `priceFormatted` | Formatted price string |
+| `currency` | Price currency |
+| `originalPrice` | Original price before discounts |
+| `pricePerNight` | Price per night |
+| `discountAmount` | Discount value |
+| `discountName` | Name of discount (e.g., "Limited-time Deal") |
+| `reviewScore` | Review score (0-10) |
+| `reviewCount` | Number of reviews |
+| `reviewText` | Review rating text (Excellent, Very Good, etc.) |
+| `starRating` | Hotel star rating |
+| `photoUrl` | Main property photo URL |
+| `photos` | Array of all property photos |
+| `photoCount` | Number of photos |
+| `roomName` | Room type name |
+| `nbBedrooms` | Number of bedrooms |
+| `nbBathrooms` | Number of bathrooms |
+| `nbBeds` | Number of beds |
+| `bedTypes` | Array of bed types and counts |
+| `roomArea` | Room size |
+| `freeCancellation` | Free cancellation available |
+| `freeCancellationUntil` | Free cancellation deadline |
+| `noPrepayment` | No prepayment required |
+| `mealPlanType` | Meal plan included |
+| `isSustainable` | Eco-friendly property |
+| `sustainabilityCertifications` | Environmental certifications |
+| `badges` | Property badges |
+| `isPreferred` | Booking.com preferred property |
+| `hasGeniusRate` | Genius discount available |
+| `scrapedAt` | Timestamp of when data was scraped |
 
 ## Example Output
 
 ```
-[
-  {
-    "propertyName": "The Savoy",
-    "propertyType": "Hotel",
-    "address": "Strand",
-    "city": "London",
-    "countryCode": "GB",
-    "allPhotos": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/1.jpg"],
-    "totalScore": 9.4,
-    "reviewsCount": 3500,
-    "scoreText": "Superb",
-    "secondaryScore": 9.8,
-    "secondaryScoreText": "Location",
-    "starRating": 5,
-    "starRatingCaption": "5-star hotel",
-    "isClosed": false,
-    "displayLocation": "Westminster Borough, London",
-    "mainDistance": "0.2 miles from center",
-    "isCentrally Located": true,
-    "isWithinBestLocationScoreArea": true,
-    "isPreferred": true,
-    "hostTraderLabel": "Professional",
-    "isSoldOut": false,
-    "isNewlyOpened": false,
-    "isSustainable": true,
-    "finalPrice": 450.00,
-    "originalPrice": 500.00,
-    "taxesAndFees": 90.00,
-    "totalPrice": 540.00,
-    "priceBeforeDiscount": 500.00,
-    "excludedCharges": 0.00,
-    "url": "https://www.booking.com/hotel/gb/the-savoy.html"
-  },
-  {
-    "propertyName": "CitizenM Tower of London",
-    "propertyType": "Hotel",
-    "address": "40 Trinity Square",
-    "city": "London",
-    "countryCode": "GB",
-    "allPhotos": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/2.jpg"],
-    "totalScore": 9.1,
-    "reviewsCount": 8200,
-    "scoreText": "Superb",
-    "secondaryScore": 9.5,
-    "secondaryScoreText": "Cleanliness",
+{
+    "id": 34636,
+    "name": "Grand Hotel Paris",
+    "url": "https://www.booking.com/hotel/fr/grand-hotel-paris.html",
+    "description": "",
+    "location": "8th arr., Paris",
+    "address": "123 Champs-Elysees",
+    "city": "Paris",
+    "countryCode": "fr",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "distanceFromCenter": "0.5 miles from downtown",
+    "publicTransportDistance": "Champs-Elysees station is within 200 yards",
+    "price": 718.50,
+    "priceFormatted": "$718.50",
+    "currency": "USD",
+    "originalPrice": 1026.43,
+    "pricePerNight": 359,
+    "discountAmount": 307.93,
+    "discountName": "Limited-time Deal",
+    "reviewScore": 8.7,
+    "reviewCount": 1542,
+    "reviewText": "Excellent",
     "starRating": 4,
-    "starRatingCaption": "4-star hotel",
-    "isClosed": false,
-    "displayLocation": "City of London, London",
-    "mainDistance": "2.1 miles from center",
-    "isCentrally Located": false,
-    "isWithinBestLocationScoreArea": true,
-    "isPreferred": false,
-    "hostTraderLabel": "Professional",
-    "isSoldOut": false,
-    "isNewlyOpened": false,
+    "photoUrl": "https://cf.bstatic.com/xdata/images/hotel/square600/...",
+    "photos": ["https://cf.bstatic.com/xdata/images/hotel/square600/..."],
+    "photoCount": 1,
+    "roomName": "Deluxe Double Room",
+    "nbBedrooms": 1,
+    "nbBathrooms": 1,
+    "nbBeds": 1,
+    "bedTypes": [{"type": 6, "count": 1}],
+    "roomArea": "25",
+    "freeCancellation": true,
+    "freeCancellationUntil": "2025-02-14T00:00:00Z",
+    "noPrepayment": true,
+    "mealPlanType": "breakfast",
     "isSustainable": true,
-    "finalPrice": 180.00,
-    "originalPrice": 180.00,
-    "taxesAndFees": 36.00,
-    "totalPrice": 216.00,
-    "priceBeforeDiscount": 180.00,
-    "excludedCharges": 0.00,
-    "url": "https://www.booking.com/hotel/gb/citizenm-tower-of-london.html"
-  }
-]
+    "sustainabilityCertifications": ["Green Key"],
+    "badges": [],
+    "isPreferred": true,
+    "hasGeniusRate": false,
+    "scrapedAt": "2025-01-10T12:00:00.000Z"
+}
 ```
 
-### Want more from Booking.com?
+## Usage Tips
 
-This actor only covers **Stays in Search**. The full **Booking.com Scraper** browser extension also includes **Stay Details, Stay Availability, Stay Rooms, Stay Reviews, Flights in a List, Flight Details** with unlimited personal use, real-time scraping with your logged-in sessions, CSV/Excel/JSON export, field customization, and scheduled monitoring.
+1. **Pricing** - Provide check-in and check-out dates to get accurate pricing for your specific dates
+2. **Default dates** - If no dates provided, the actor uses dates 7 days from now (2-night stay) to ensure pricing is returned
+3. **Large searches** - For cities with many properties, increase `maxResults` to get more data
+4. **Different currencies** - Use the `currency` parameter to get prices in your preferred currency
+5. **Localization** - Change `language` to get property descriptions in different languages
+6. **Guest count** - Set `adults` and `rooms` to match your actual search criteria
 
-**[Get the Booking.com Scraper extension](https://nifty.codes/e/booking-scraper)**
+## Rate Limits
 
-## Disclaimer
-
-This tool extracts publicly available data. Users are responsible for compliance with applicable terms of service.
+Free users are limited to 100 results per run. Upgrade to a paid Apify plan for unlimited results.
